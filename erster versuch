@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karte von Ostfriesland</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #a3c6ff; /* Wasserfarbe */
+            font-family: sans-serif;
+            overflow: hidden; /* Verhindert Scrollbalken */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        
+        /* Das SVG (die Zeichnung) füllt den Schirm, behält aber Proportionen */
+        svg {
+            width: 95%;
+            height: 95%;
+            max-width: 1200px;
+            /* Ein leichter Schatten, damit die Karte "schwebt" */
+            filter: drop-shadow(0px 10px 15px rgba(0,0,0,0.2));
+        }
+
+        /* Stile für die Elemente auf der Karte */
+        .landmass { fill: #e8f5e9; stroke: #81c784; stroke-width: 2; }
+        .city-marker { fill: #d32f2f; stroke: white; stroke-width: 2; }
+        .city-label { font-size: 18px; font-weight: bold; fill: #333; text-anchor: middle; }
+        
+        /* Kanal-Stile */
+        .canal { fill: none; stroke: #0277bd; stroke-width: 3; stroke-linecap: round; }
+        .canal-label { font-size: 14px; fill: #01579b; font-style: italic; }
+        
+        /* Titel Box oben links */
+        .info-box {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 { margin: 0; color: #333; font-size: 24px; }
+        p { margin: 5px 0 0 0; color: #666; }
+
+    </style>
+</head>
+<body>
+
+    <div class="info-box">
+        <h1>Historisches Ostfriesland</h1>
+        <p>Wichtige Städte und Wasserstraßen</p>
+    </div>
+
+    <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+        
+        <polygon class="landmass" points="
+            150,100  /* Norden oben */
+            400,50   /* Küste Mitte */
+            650,80   /* Richtung Wilhelmshaven */
+            700,250  /* Osten */
+            600,450  /* Südosten bei Remels */
+            350,550  /* Süden bei Leer */
+            100,450  /* Südwesten bei Emden */
+            80,250   /* Westen bei Krummhörn */
+        " />
+
+        <path class="canal" d="M 130,430 Q 380,350 680,200" />
+        <text x="350" y="340" class="canal-label" transform="rotate(-15 350,340)">Ems-Jade-Kanal (1880-1888)</text>
+
+        <path class="canal" d="M 480,480 L 450,300" />
+        <text x="490" y="400" class="canal-label" transform="rotate(-80 490,400)">Nordgeorgsfehnkanal (ca. 1820er)</text>
+
+        <path class="canal" d="M 350,520 Q 500,500 580,460" />
+        <text x="450" y="530" class="canal-label">Leda/Jümme Wasserstraßen</text>
+
+
+        <circle cx="180" cy="180" r="8" class="city-marker" />
+        <text x="180" y="165" class="city-label">Norden</text>
+
+        <circle cx="400" cy="300" r="10" class="city-marker" />
+        <text x="400" y="285" class="city-label">Aurich</text>
+
+        <circle cx="130" cy="430" r="10" class="city-marker" />
+        <text x="130" y="415" class="city-label">Emden</text>
+
+        <circle cx="350" cy="520" r="10" class="city-marker" />
+        <text x="350" y="505" class="city-label">Leer</text>
+
+        <circle cx="580" cy="460" r="8" class="city-marker" />
+        <text x="580" y="445" class="city-label">Remels</text>
+
+    </svg>
+
+</body>
+</html>
